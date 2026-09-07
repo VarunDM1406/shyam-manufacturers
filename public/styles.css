@@ -914,3 +914,49 @@ footer > div:not(.footer-brand):not(.copyright) {
     height: 58px;
   }
 }
+
+/* =========================
+   FAQ
+========================= */
+
+.faq-section {
+  background: var(--cream);
+}
+.faq-head {
+  max-width: 560px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+.faq-head h2 {
+  font: 600 clamp(30px, 3.6vw, 44px) / 1.18 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 12px 0 0;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  max-width: 980px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--paper);
+  padding: 28px 30px;
+}
+.faq-item h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 850px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
