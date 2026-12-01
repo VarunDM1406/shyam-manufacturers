@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <div className="h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
+      <div className="h-[calc(64px+var(--announcement-h,0px))] md:h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
 
       <main className="flex min-h-[70vh] items-center justify-center bg-white px-6 py-24 text-center">
         <div className="max-w-[520px]">

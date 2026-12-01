@@ -15,14 +15,15 @@ export default function PageHeader({
   actionHref,
 }: PageHeaderProps) {
   return (
-    <div className="mb-8 flex items-center justify-between">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <span className="mb-2 block h-1 w-10 rounded-full bg-blue-600" aria-hidden="true" />
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-2 text-neutral-500">
+          <p className="mt-2 text-slate-500">
             {description}
           </p>
         )}

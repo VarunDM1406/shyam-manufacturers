@@ -30,12 +30,12 @@ export default function AdminLoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#111827] p-8 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.5)] sm:p-10">
+    <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-slate-900 p-8 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.5)] sm:p-10">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/5">
-        <ShieldCheck size={22} strokeWidth={1.5} className="text-emerald-400" />
+        <ShieldCheck size={22} strokeWidth={1.5} className="text-blue-400" />
       </div>
 
-      <p className="mt-5 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-emerald-400">
+      <p className="mt-5 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-blue-400">
         Shyam Manufacturers
       </p>
 
@@ -69,7 +69,7 @@ export default function AdminLoginForm() {
               type="email"
               required
               placeholder="admin@shyammanufacturers.com"
-              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-10 pr-4 text-[14px] text-white outline-none transition placeholder:text-[#8b93a1] focus:border-emerald-500/50"
+              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-10 pr-4 text-[14px] text-white outline-none transition placeholder:text-[#8b93a1] focus:border-blue-500"
             />
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function AdminLoginForm() {
               type={showPassword ? "text" : "password"}
               required
               placeholder="Enter your password"
-              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-10 pr-10 text-[14px] text-white outline-none transition placeholder:text-[#8b93a1] focus:border-emerald-500/50"
+              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-10 pr-10 text-[14px] text-white outline-none transition placeholder:text-[#8b93a1] focus:border-blue-500"
             />
 
             <button
@@ -125,7 +125,7 @@ export default function AdminLoginForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full rounded-lg bg-emerald-500 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0b1220] transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-lg bg-blue-600 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Signing In..." : "Sign In to Admin"}
         </button>

@@ -82,6 +82,13 @@ export async function getOrder(
   business_name: data.business_name ?? null,
   gstin: data.gstin ?? null,
 
+  transporter: data.transporter ?? null,
+  vehicle_number: data.vehicle_number ?? null,
+  lr_number: data.lr_number ?? null,
+  dispatched_on: data.dispatched_on ?? null,
+  dispatch_note: data.dispatch_note ?? null,
+  stock_deducted: Boolean(data.stock_deducted),
+
   total: Number(data.total) || 0,
 
   payment_method: data.payment_method ?? null,

@@ -7,6 +7,7 @@ import OrderStatusBadge from "@/features/orders/components/order-status-badge";
 import PaymentStatusBadge from "@/features/orders/components/payment-status-badge";
 import OrderStatusSelect from "@/features/orders/components/order-status-select";
 import PaymentStatusSelect from "@/features/orders/components/payment-status-select";
+import DispatchForm from "@/features/orders/components/dispatch-form";
 
 type Props = {
   params: Promise<{
@@ -213,34 +214,18 @@ export default async function OrderDetailsPage({
           {/* Summary */}
 <OrderSummary order={order} />
 
-{/* Fulfillment */}
-<div className="rounded-2xl border bg-white p-6">
-  <h2 className="text-lg font-semibold">
-    Fulfillment
-  </h2>
-
-  <div className="mt-5 space-y-4">
-    <div>
-      <p className="text-sm text-gray-500">
-        Tracking Number
-      </p>
-
-      <p className="mt-1 font-medium">
-        {order.tracking_number || "Not assigned"}
-      </p>
-    </div>
-
-    <div>
-      <p className="text-sm text-gray-500">
-        Payment Method
-      </p>
-
-      <p className="mt-1 font-medium">
-        {order.payment_method || "Not specified"}
-      </p>
-    </div>
-  </div>
-</div>
+<DispatchForm
+  orderId={order.id}
+  shipped={order.status === "shipped" || order.status === "delivered"}
+  stockDeducted={order.stock_deducted}
+  initial={{
+    transporter: order.transporter ?? "",
+    vehicle_number: order.vehicle_number ?? "",
+    lr_number: order.lr_number ?? "",
+    dispatched_on: order.dispatched_on ?? "",
+    dispatch_note: order.dispatch_note ?? "",
+  }}
+/>
 
         </div>
       </div>

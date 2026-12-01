@@ -43,3 +43,13 @@ export async function updateEnquiry(
   revalidatePath("/admin");
   return { success: true, message: "Saved." };
 }
+
+export async function deleteEnquiry(id: string) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { error } = await supabase.from("enquiries").delete().eq("id", id);
+  if (error) return { success: false, message: error.message };
+  revalidatePath("/admin/enquiries");
+  revalidatePath("/admin");
+  return { success: true, message: "Deleted." };
+}

@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 export default function AdminLoginPage() {
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-[#0b1220] px-6 py-16"
+      className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-16"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 20% 20%, rgba(16,185,129,0.08), transparent 40%), radial-gradient(circle at 80% 80%, rgba(16,185,129,0.06), transparent 40%)",
+          "radial-gradient(circle at 20% 20%, rgba(37,99,235,0.18), transparent 40%), radial-gradient(circle at 80% 80%, rgba(59,130,246,0.10), transparent 40%)",
       }}
     >
       <AdminLoginForm />

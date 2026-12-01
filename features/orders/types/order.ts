@@ -66,6 +66,13 @@ export interface Order {
 
   gstin: string | null;
 
+  transporter: string | null;
+  vehicle_number: string | null;
+  lr_number: string | null;
+  dispatched_on: string | null;
+  dispatch_note: string | null;
+  stock_deducted: boolean;
+
   total: number;
 
   payment_method: string | null;

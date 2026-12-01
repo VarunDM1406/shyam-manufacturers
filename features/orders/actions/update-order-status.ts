@@ -36,6 +36,10 @@ export async function updateOrderStatus(
     };
   }
 
+  if (status === "shipped" || status === "delivered") {
+    await supabase.rpc("deduct_order_stock", { p_order_id: id });
+  }
+
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
 

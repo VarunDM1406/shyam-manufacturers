@@ -34,7 +34,7 @@ export default async function ContactPage() {
   return (
     <>
       <Navbar />
-      <div className="h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
+      <div className="h-[calc(64px+var(--announcement-h,0px))] md:h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
 
       <main className="min-h-screen bg-white">
         {/* HEADER */}

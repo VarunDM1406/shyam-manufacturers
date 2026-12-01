@@ -265,3 +265,154 @@
     transform: translateY(-38%);
   }
 }
+/* =========================================
+   ADMIN THEME — light & blue. Scoped so the storefront is untouched;
+   restyles the many admin screens that use plain Tailwind neutrals.
+   ========================================= */
+
+.admin-shell {
+  color: #0f172a;
+}
+
+/* Cards */
+.admin-shell main .rounded-2xl.border,
+.admin-shell main .rounded-xl.border {
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -16px rgb(15 23 42 / 0.18);
+}
+
+/* Primary buttons */
+.admin-shell main .bg-black {
+  background-color: #2563eb;
+}
+.admin-shell main button.bg-black:hover:not(:disabled),
+.admin-shell main a.bg-black:hover {
+  background-color: #1d4ed8;
+}
+
+/* Tables */
+.admin-shell main thead {
+  background-color: #f8fafc;
+}
+.admin-shell main thead th {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-shell main tbody tr:hover {
+  background-color: #f8fbff;
+}
+.admin-shell main .bg-neutral-50,
+.admin-shell main .bg-gray-50 {
+  background-color: #f8fafc;
+}
+
+/* Form fields */
+.admin-shell main input:not([type="checkbox"]):not([type="radio"]),
+.admin-shell main select,
+.admin-shell main textarea {
+  border-color: #cbd5e1;
+  background-color: #fff;
+}
+.admin-shell main input:focus,
+.admin-shell main select:focus,
+.admin-shell main textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+}
+.admin-shell main input[type="checkbox"] {
+  accent-color: #2563eb;
+}
+
+/* Links styled as underlined text */
+.admin-shell main a.underline {
+  color: #2563eb;
+}
+
+/* =========================================
+   ADMIN DARK MODE — toggled by .admin-shell.admin-dark (Admin header button, saved in a cookie).
+   Remaps the light neutrals the admin uses; blue accents stay.
+   ========================================= */
+
+.admin-shell.admin-dark {
+  background-color: #0b1220;
+  color: #e2e8f0;
+  color-scheme: dark;
+}
+
+/* Surfaces */
+.admin-shell.admin-dark :is([class~="bg-white"], [class~="bg-white/90"], [class~="bg-white/95"]) {
+  background-color: #111a2e;
+}
+.admin-shell.admin-dark :is([class~="bg-slate-50"], [class~="bg-neutral-50"], [class~="bg-gray-50"], [class~="bg-slate-100"], [class~="bg-neutral-100"], [class~="bg-gray-100"]) {
+  background-color: #16213a;
+}
+.admin-shell.admin-dark :is([class~="hover:bg-neutral-50"], [class~="hover:bg-gray-50"], [class~="hover:bg-gray-100"], [class~="hover:bg-neutral-100"], [class~="hover:bg-slate-100"]):hover {
+  background-color: #1c2944;
+}
+.admin-shell.admin-dark main thead,
+.admin-shell.admin-dark main .bg-neutral-50,
+.admin-shell.admin-dark main .bg-gray-50 {
+  background-color: #16213a;
+}
+.admin-shell.admin-dark main tbody tr:hover {
+  background-color: #152038;
+}
+
+/* Text */
+.admin-shell.admin-dark :is([class~="text-black"], [class~="text-slate-900"], [class~="text-neutral-900"], [class~="text-gray-900"], [class~="text-slate-700"], [class~="text-neutral-700"], [class~="text-gray-700"]) {
+  color: #f1f5f9;
+}
+.admin-shell.admin-dark :is([class~="text-slate-600"], [class~="text-neutral-600"], [class~="text-gray-600"]) {
+  color: #cbd5e1;
+}
+.admin-shell.admin-dark :is([class~="text-slate-500"], [class~="text-neutral-500"], [class~="text-gray-500"], [class~="text-slate-400"], [class~="text-neutral-400"], [class~="text-gray-400"]) {
+  color: #94a3b8;
+}
+.admin-shell.admin-dark :is([class~="hover:text-black"], [class~="hover:text-slate-900"]):hover {
+  color: #fff;
+}
+
+/* Borders */
+.admin-shell.admin-dark :is(.border, .border-b, .border-t, .border-r, .border-y, [class~="border-slate-200"], [class~="border-neutral-200"], [class~="border-neutral-300"], [class~="border-gray-300"], [class~="border-neutral-100"]) {
+  border-color: #23304d;
+}
+.admin-shell.admin-dark :is(.divide-y) > * + * {
+  border-color: #23304d;
+}
+.admin-shell.admin-dark main .rounded-2xl.border,
+.admin-shell.admin-dark main .rounded-xl.border {
+  border-color: #23304d;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -18px rgb(0 0 0 / 0.6);
+}
+.admin-shell.admin-dark [class~="ring-slate-200"] {
+  --tw-ring-color: #23304d;
+}
+
+/* Form fields */
+.admin-shell.admin-dark main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #0b1220;
+  border-color: #2b3a5c;
+  color: #e2e8f0;
+}
+.admin-shell.admin-dark main :is(input, textarea)::placeholder {
+  color: #64748b;
+}
+
+/* Soft status/icon tints read too bright on dark — dim them */
+.admin-shell.admin-dark :is([class~="bg-blue-50"], [class~="bg-violet-50"], [class~="bg-emerald-50"], [class~="bg-sky-50"], [class~="bg-amber-50"], [class~="bg-rose-50"]) {
+  background-color: rgb(255 255 255 / 0.06);
+}
+.admin-shell.admin-dark main a.underline {
+  color: #60a5fa;
+}
+
+.admin-shell.admin-dark aside nav a:not([class~="bg-blue-600"]) {
+  color: #cbd5e1;
+}
+.admin-shell.admin-dark aside nav a:not([class~="bg-blue-600"]) svg {
+  color: #64748b;
+}

@@ -365,14 +365,16 @@ export default function Hero({ banners = [] }: HeroProps) {
           FIXED RIGHT
       ====================================================== */}
 
+      {slides.length > 1 && (
       <div
         className="
           absolute
           right-7
           top-1/2
           z-20
-          flex
+          hidden
           -translate-y-1/2
+          sm:flex
           flex-col
           items-center
           sm:right-10
@@ -416,6 +418,7 @@ export default function Hero({ banners = [] }: HeroProps) {
         </span>
 
       </div>
+      )}
 
     </section>
   );

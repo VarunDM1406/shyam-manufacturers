@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
   );
 
   // Customers only — it covers buttons in the admin.
-  if (!url || pathname.startsWith("/admin")) return null;
+  if (!url || pathname.startsWith("/admin") || pathname.startsWith("/worker")) return null;
 
   return (
     <a

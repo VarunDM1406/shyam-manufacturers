@@ -26,7 +26,7 @@ export default async function QuotePage({ searchParams }: Props) {
   return (
     <>
       <Navbar />
-      <div className="h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
+      <div className="h-[calc(64px+var(--announcement-h,0px))] md:h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
 
       <main className="min-h-screen bg-white">
         <section className="border-b border-[#dfe2d9] px-5 py-10 sm:px-8 md:py-14 lg:px-12 xl:px-16">

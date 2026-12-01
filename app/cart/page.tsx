@@ -33,7 +33,7 @@ export default function CartPage() {
     return (
       <>
         <Navbar />
-        <div className="h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
+        <div className="h-[calc(64px+var(--announcement-h,0px))] md:h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
 
         <main className="min-h-screen bg-white px-6 py-16 lg:px-12 xl:px-16">
           <div className="mx-auto max-w-[1200px]">
@@ -92,7 +92,7 @@ export default function CartPage() {
   return (
     <>
       <Navbar />
-      <div className="h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
+      <div className="h-[calc(64px+var(--announcement-h,0px))] md:h-[calc(110px+var(--announcement-h,0px))]" aria-hidden="true" />
 
       <main className="min-h-screen bg-white px-6 py-12 md:px-10 lg:px-12 xl:px-16">
         <div className="mx-auto max-w-[1200px]">

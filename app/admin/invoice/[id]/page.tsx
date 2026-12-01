@@ -76,6 +76,15 @@ async function Invoice({ id }: { id: string }) {
         <div>
           <p className="text-xs font-semibold uppercase text-neutral-500">Place of supply</p>
           <p>{address?.state || settings.store_state}</p>
+          {(order.transporter || order.vehicle_number || order.lr_number) && (
+            <>
+              <p className="mt-3 text-xs font-semibold uppercase text-neutral-500">Transport</p>
+              {order.transporter && <p>{order.transporter}</p>}
+              {order.vehicle_number && <p>Vehicle: {order.vehicle_number}</p>}
+              {order.lr_number && <p>LR no: {order.lr_number}</p>}
+              {order.dispatched_on && <p>Dispatched: {new Date(order.dispatched_on).toLocaleDateString("en-IN")}</p>}
+            </>
+          )}
         </div>
       </section>
 

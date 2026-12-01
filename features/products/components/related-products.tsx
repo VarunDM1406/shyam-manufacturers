@@ -30,7 +30,7 @@ export default function RelatedProducts({
       </p>
 
       <h2 className="mt-3 font-serif text-2xl tracking-[-0.02em] text-[#18231e] sm:text-3xl">
-        Complete the Look
+        More cup designs
       </h2>
 
       <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-14 sm:gap-x-8 sm:gap-y-16 md:grid-cols-3 xl:grid-cols-4">

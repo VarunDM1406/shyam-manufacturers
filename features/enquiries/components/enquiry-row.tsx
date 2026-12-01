@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { updateEnquiry } from "../actions/admin-enquiries";
+import { useRouter } from "next/navigation";
+import { deleteEnquiry, updateEnquiry } from "../actions/admin-enquiries";
 import { ENQUIRY_STATUSES, ENQUIRY_TYPES, type Enquiry, type EnquiryStatus } from "../types";
 
 const statusColour: Record<EnquiryStatus, string> = {
@@ -16,6 +17,7 @@ export default function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
   const [note, setNote] = useState(enquiry.admin_note ?? "");
   const [saved, setSaved] = useState("");
   const [pending, startTransition] = useTransition();
+  const router = useRouter();
 
   function save(patch: { status?: EnquiryStatus; admin_note?: string }) {
     startTransition(async () => {
@@ -76,6 +78,17 @@ export default function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
           className="w-56 rounded-lg border px-3 py-2 text-xs"
         />
         {saved && <p className="text-xs text-green-700">{saved}</p>}
+        <button type="button" disabled={pending} className="mt-2 block text-xs text-red-600 underline"
+          onClick={() => {
+            if (!confirm(`Delete the enquiry from ${enquiry.name}? This can't be undone.`)) return;
+            startTransition(async () => {
+              const result = await deleteEnquiry(enquiry.id);
+              if (result.success) router.refresh();
+              else setSaved(result.message);
+            });
+          }}>
+          Delete (spam / test)
+        </button>
       </td>
     </tr>
   );

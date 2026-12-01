@@ -550,7 +550,7 @@ export default function ProductDetail({
               {freeShippingThreshold.toLocaleString("en-IN")}
             </>
           ) : shippingCharge === 0 ? (
-            "Free shipping on all orders"
+            "Delivery across India — freight confirmed with your order"
           ) : (
             <>Shipping ₹{shippingCharge.toLocaleString("en-IN")}</>
           )}
@@ -629,7 +629,9 @@ export default function ProductDetail({
               </span>
 
               <span className="text-[#171717]">
-                {isOutOfStock
+                {priceOnRequest
+                  ? "On request"
+                  : isOutOfStock
                   ? "Out of stock"
                   : "Available"}
               </span>

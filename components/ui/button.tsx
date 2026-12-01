@@ -9,7 +9,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-black text-white hover:bg-neutral-800 focus:ring-black",
+    "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-600",
 
   secondary:
     "bg-neutral-100 text-neutral-900 hover:bg-neutral-200 focus:ring-neutral-300",
