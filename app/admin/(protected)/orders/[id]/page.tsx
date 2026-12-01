@@ -30,6 +30,8 @@ export default async function OrderDetailsPage({
       <PageHeader
         title={`Order #${order.order_number}`}
         description="View and manage order details."
+        actionLabel="Print GST invoice"
+        actionHref={`/admin/invoice/${order.id}`}
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -49,6 +51,20 @@ export default async function OrderDetailsPage({
           }`.trim() || "Not provided"
         : "Not available"}
     </p>
+
+    {order.business_name && (
+      <p>
+        <span className="text-gray-500">Business:</span>{" "}
+        {order.business_name}
+      </p>
+    )}
+
+    {order.gstin && (
+      <p>
+        <span className="text-gray-500">GSTIN:</span>{" "}
+        <span className="font-mono">{order.gstin}</span>
+      </p>
+    )}
 
     <p>
       <span className="text-gray-500">Phone:</span>{" "}

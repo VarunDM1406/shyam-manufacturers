@@ -10,6 +10,7 @@ import { isValidEmail, validateAddress } from "@/lib/validation";
 import { createClient } from "@/lib/supabase/client";
 import { calculateShipping } from "@/lib/shipping";
 import { buildOrderWhatsAppMessage, getWhatsAppUrl } from "@/lib/whatsapp";
+import { calculateGst } from "@/lib/validation";
 import CouponField from "@/features/coupons/components/coupon-field";
 import { useShippingConfig } from "@/features/settings/hooks/use-shipping-config";
 
@@ -45,6 +46,8 @@ type CustomerForm = {
   city: string;
   state: string;
   postalCode: string;
+  businessName: string;
+  gstin: string;
 };
 
 export default function CheckoutPage() {
@@ -59,6 +62,8 @@ export default function CheckoutPage() {
     city: "",
     state: "",
     postalCode: "",
+    businessName: "",
+    gstin: "",
   });
 
   const [profileId, setProfileId] = useState<string | null>(null);
@@ -66,14 +71,14 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const { shippingCharge, freeShippingThreshold } = useShippingConfig();
+  const { shippingCharge, freeShippingThreshold, taxPercent } = useShippingConfig();
 
   const shipping = calculateShipping(
     Number(subtotal),
     shippingCharge,
     freeShippingThreshold
   );
-  const tax: number = 0;
+  const tax = calculateGst(Number(subtotal) - Number(discount), taxPercent);
 
   const total =
     Number(subtotal) -
@@ -386,11 +391,15 @@ export default function CheckoutPage() {
           product_id: item.productId,
           product_variant_id: item.variantId ?? null,
           size: item.size ?? null,
-          color: item.color ?? null,
+          color: null,
           quantity: Number(item.quantity),
         })),
 
         payment_method: "whatsapp",
+
+        business_name: form.businessName,
+
+        gstin: form.gstin,
 
         coupon_code: appliedCoupon?.code,
 
@@ -416,7 +425,10 @@ export default function CheckoutPage() {
         subtotal: result.subtotal,
         shipping: result.shippingCharge,
         discount: result.discount,
+        tax: result.tax,
         couponCode: appliedCoupon?.code,
+        businessName: form.businessName.trim() || null,
+        gstin: form.gstin.trim().toUpperCase() || null,
         total: result.total,
 
         customerName: `${form.firstName} ${form.lastName}`.trim(),
@@ -534,6 +546,37 @@ export default function CheckoutPage() {
             </h2>
 
             <div className="mt-6 grid gap-5">
+
+              {/* BUSINESS + GST */}
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#18231e]">
+                    Business Name (optional)
+                  </label>
+                  <input
+                    value={form.businessName}
+                    onChange={(e) => updateField("businessName", e.target.value)}
+                    maxLength={150}
+                    autoComplete="organization"
+                    placeholder="Café, shop or company name"
+                    className="mt-2 w-full border border-[#dfe2d9] px-4 py-3 text-[14px] text-[#1f1f1f] outline-none focus:border-[#18231e]"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#18231e]">
+                    GSTIN (optional, for GST invoice)
+                  </label>
+                  <input
+                    value={form.gstin}
+                    onChange={(e) => updateField("gstin", e.target.value.toUpperCase())}
+                    maxLength={15}
+                    placeholder="03ABCDE1234F1Z5"
+                    className="mt-2 w-full border border-[#dfe2d9] px-4 py-3 font-mono text-[14px] uppercase text-[#1f1f1f] outline-none focus:border-[#18231e]"
+                  />
+                </div>
+              </div>
 
               {/* FIRST + LAST NAME */}
 
@@ -728,7 +771,8 @@ export default function CheckoutPage() {
                     </p>
 
                     <p className="text-[12px] text-[#657069]">
-                      Qty: {item.quantity}
+                      {item.size ? `${item.size} · ` : ""}
+                      {item.quantity} carton{item.quantity === 1 ? "" : "s"}
                     </p>
                   </div>
 
@@ -780,6 +824,13 @@ export default function CheckoutPage() {
                   <span className="text-[#18231e]">
                     −₹{discount.toLocaleString("en-IN")}
                   </span>
+                </div>
+              )}
+
+              {tax > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-[#657069]">GST ({taxPercent}%)</span>
+                  <span className="text-[#171717]">₹{tax.toLocaleString("en-IN")}</span>
                 </div>
               )}
 

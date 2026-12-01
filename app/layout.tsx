@@ -4,7 +4,6 @@ import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { CartProvider } from "@/features/cart/context/cart-context";
-import { WishlistProvider } from "@/features/wishlist/context/wishlist-context";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ConsentLoader from "@/components/consent/consent-loader";
 import { Analytics } from "@vercel/analytics/next";
@@ -100,11 +99,10 @@ export default function RootLayout({
     >
       <body>
         <CartProvider>
-          <WishlistProvider>
-            {children}
+                      {children}
             <WhatsAppButton />
             <ConsentLoader />
-          </WishlistProvider>
+          
         </CartProvider>
 
         {/* Vercel serves these scripts only on its own infrastructure —

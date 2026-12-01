@@ -119,7 +119,7 @@ export default function ConsentManager() {
             ) : (
               <>
                 We use only essential cookies — to keep you signed in and
-                remember your bag and wishlist. No advertising or tracking
+                remember your bag. No advertising or tracking
                 cookies.
               </>
             )}{" "}

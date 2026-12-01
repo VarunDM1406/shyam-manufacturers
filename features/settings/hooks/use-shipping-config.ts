@@ -7,6 +7,7 @@ import { getSettings } from "../actions/get-settings";
 export function useShippingConfig() {
   const [shippingCharge, setShippingCharge] = useState(0);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(0);
+  const [taxPercent, setTaxPercent] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -16,6 +17,7 @@ export function useShippingConfig() {
 
       setShippingCharge(settings.shipping_charge);
       setFreeShippingThreshold(settings.free_shipping_above);
+      setTaxPercent(settings.tax_percent);
     });
 
     return () => {
@@ -23,5 +25,5 @@ export function useShippingConfig() {
     };
   }, []);
 
-  return { shippingCharge, freeShippingThreshold };
+  return { shippingCharge, freeShippingThreshold, taxPercent };
 }

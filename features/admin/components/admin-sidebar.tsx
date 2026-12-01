@@ -16,7 +16,7 @@ export default function AdminSidebar() {
         </h1>
 
         <p className="mt-1 text-sm text-neutral-500">
-          Commerce Platform
+          Factory Admin
         </p>
       </div>
 
@@ -54,18 +54,6 @@ export default function AdminSidebar() {
         </div>
       </nav>
 
-      {/* Footer */}
-      <div className="border-t border-neutral-200 p-5">
-        <div className="rounded-xl bg-neutral-100 p-4">
-          <p className="text-sm font-medium">
-            Logged in as
-          </p>
-
-          <p className="mt-1 text-sm text-neutral-500">
-            Varun Mittal
-          </p>
-        </div>
-      </div>
     </aside>
   );
 }

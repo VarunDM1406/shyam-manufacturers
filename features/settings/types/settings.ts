@@ -11,6 +11,10 @@ export interface StoreSettings {
   free_shipping_above: number;
   minimum_order_value: number;
   tax_percent: number;
+  gstin: string;
+  store_state: string;
+  hsn_code: string;
+  low_stock_cartons: number;
 }
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
@@ -26,4 +30,8 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   free_shipping_above: 0,
   minimum_order_value: 0,
   tax_percent: 0,
+  gstin: "",
+  store_state: "Punjab",
+  hsn_code: "4823",
+  low_stock_cartons: 20,
 };

@@ -99,6 +99,7 @@ export default async function ProductPage({
       is_featured,
       is_new_arrival,
       is_best_seller,
+      min_order_cartons,
       category_id,
       categories (
         id,
@@ -116,9 +117,10 @@ export default async function ProductPage({
         id,
         sku,
         size,
-        color,
         price,
         stock_quantity,
+        cups_per_carton,
+        display_order,
         is_active
       )
     `)

@@ -5,7 +5,7 @@ import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { getSiteContact } from "@/lib/site-contact";
-import ContactForm from "@/features/contact/components/contact-form";
+import EnquiryForm from "@/features/enquiries/components/enquiry-form";
 import {
   InstagramIcon,
   FacebookIcon,
@@ -55,8 +55,8 @@ export default async function ContactPage() {
             </h1>
 
             <p className="mt-4 max-w-[560px] font-sans text-[13px] leading-6 text-[#657069] sm:text-[14px]">
-              Have a question about a piece, sizing, or an order? We&apos;d
-              love to help.
+              Bulk orders, custom printed cups or a quick question &mdash; send
+              it here and we&apos;ll reply within one business day.
             </p>
           </div>
         </section>
@@ -98,7 +98,7 @@ export default async function ContactPage() {
                 </p>
 
                 <div className="mt-8 max-w-[480px]">
-                  <ContactForm />
+                  <EnquiryForm defaultType="contact" />
                 </div>
               </div>
 

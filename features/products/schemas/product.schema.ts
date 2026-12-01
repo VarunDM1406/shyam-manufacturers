@@ -15,6 +15,7 @@ collections: z.array(z.string().uuid()).default([]),
 
   // Inventory
   stock_quantity: z.coerce.number().min(0),
+  min_order_cartons: z.coerce.number().int().min(1),
 
   // Description
   short_description: z.string().optional(),

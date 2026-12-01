@@ -103,7 +103,7 @@ export default async function PrivacyPolicyPage() {
                     <span className="font-medium text-[#171717]">
                       Usage data
                     </span>{" "}
-                    — pages you visit, items you view or wishlist, and
+                    — pages you visit, items you view, and
                     general device/browser information, collected through
                     cookies and similar technologies.
                   </li>
@@ -188,7 +188,7 @@ export default async function PrivacyPolicyPage() {
                       Essential (always on)
                     </span>{" "}
                     — a sign-in session cookie so you stay logged in, your
-                    bag and wishlist stored on your own device, and a note
+                    bag stored on your own device, and a note
                     of your cookie choice. The site can&apos;t work without
                     these, so they can&apos;t be switched off.
                   </li>

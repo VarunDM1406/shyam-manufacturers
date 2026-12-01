@@ -53,6 +53,9 @@ export async function createProduct(
       stock_quantity:
         parsed.data.stock_quantity,
 
+      min_order_cartons:
+        parsed.data.min_order_cartons,
+
       is_featured:
         parsed.data.featured,
 

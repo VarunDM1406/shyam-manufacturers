@@ -26,7 +26,6 @@ const companyLinks = [
 const customerLinks = [
   { name: "My Account", href: "/account" },
   { name: "My Orders", href: "/orders" },
-  { name: "Wishlist", href: "/wishlist" },
   { name: "Shipping Policy", href: "/shipping" },
   { name: "Returns", href: "/returns" },
 ];

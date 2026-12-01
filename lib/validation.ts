@@ -69,3 +69,16 @@ export function validateAddress(a: AddressFields): string | null {
 
   return null;
 }
+
+
+/** Indian GSTIN, e.g. 03ABCDE1234F1Z5. */
+export function isValidGstin(value: string): boolean {
+  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(
+    value.trim().toUpperCase()
+  );
+}
+
+/** GST is charged on goods after discount; shipping is left out. */
+export function calculateGst(taxable: number, percent: number): number {
+  return Math.round(Math.max(0, taxable) * Math.max(0, percent)) / 100;
+}

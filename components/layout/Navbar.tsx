@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Heart,
   Menu,
   Search,
   ShoppingBag,
@@ -15,13 +14,13 @@ import { useEffect, useState } from "react";
 
 import { createClient } from "@/lib/supabase/client";
 import { useCart } from "@/features/cart/context/cart-context";
-import { useWishlist } from "@/features/wishlist/context/wishlist-context";
 import AnnouncementBar from "@/features/banners/components/announcement-bar";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Shop", href: "/shop" },
   { name: "Collections", href: "/collections" },
+  { name: "Get a Quote", href: "/quote" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -37,7 +36,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount } = useCart();
-  const { itemCount: wishlistCount } = useWishlist();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -193,26 +191,6 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/wishlist"
-            aria-label="Wishlist"
-            className="relative hidden p-2 transition-opacity hover:opacity-60 md:block"
-          >
-            <Heart size={20} strokeWidth={1.5} />
-
-            {wishlistCount > 0 && (
-              <span
-                className={`absolute right-0 top-0 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-semibold ${
-                  transparent
-                    ? "bg-white text-[#18231e]"
-                    : "bg-[#18231e] text-white"
-                }`}
-              >
-                {wishlistCount}
-              </span>
-            )}
-          </Link>
-
-          <Link
             href="/cart"
             aria-label="Shopping bag"
             className="relative p-2 transition-opacity hover:opacity-60"
@@ -326,19 +304,6 @@ export default function Navbar() {
             </div>
 
             <div className="flex items-center gap-4 pt-5">
-              <Link
-                href="/wishlist"
-                onClick={closeMobileMenu}
-                className="relative flex h-[46px] w-[46px] items-center justify-center border border-current"
-              >
-                <Heart size={19} strokeWidth={1.5} />
-
-                {wishlistCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#b9461a] px-1 text-[10px] font-semibold text-white">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link>
 
               <Link
                 href="/cart"

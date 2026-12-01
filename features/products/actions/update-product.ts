@@ -3,6 +3,7 @@
 import { requireAdmin } from "@/features/admin/actions/get-admin-user";
 
 import { createClient } from "@/lib/supabase/server";
+import { syncProductFromVariants } from "../services/sync-product";
 import {
   productSchema,
   type ProductSchema,
@@ -54,6 +55,9 @@ export async function updateProduct(
       stock_quantity:
         parsed.data.stock_quantity,
 
+      min_order_cartons:
+        parsed.data.min_order_cartons,
+
       is_featured:
         parsed.data.featured,
 
@@ -82,6 +86,8 @@ export async function updateProduct(
     message: error.message,
   };
 }
+
+  await syncProductFromVariants(supabase, id);
 
 // Remove existing collections
 const { error: deleteError } = await supabase

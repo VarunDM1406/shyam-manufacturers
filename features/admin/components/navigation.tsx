@@ -8,6 +8,7 @@ import {
   Ticket,
   Image,
   Settings,
+  Inbox,
 } from "lucide-react";
 
 export const adminNavigation = [
@@ -30,6 +31,11 @@ export const adminNavigation = [
     title: "Collections",
     href: "/admin/collections",
     icon: Layers,
+  },
+  {
+    title: "Enquiries",
+    href: "/admin/enquiries",
+    icon: Inbox,
   },
   {
     title: "Orders",

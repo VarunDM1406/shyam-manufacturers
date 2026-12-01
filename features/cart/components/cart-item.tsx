@@ -106,7 +106,7 @@ export default function CartItem({
         </p>
 
         <p className="mt-1 text-sm text-neutral-500">
-          ₹{item.price.toLocaleString("en-IN")} each
+          ₹{item.price.toLocaleString("en-IN")} per carton
         </p>
       </div>
     </div>

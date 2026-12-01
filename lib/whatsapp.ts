@@ -32,7 +32,10 @@ type OrderWhatsAppDetails = {
   subtotal: number;
   shipping: number;
   discount?: number;
+  tax?: number;
   couponCode?: string | null;
+  businessName?: string | null;
+  gstin?: string | null;
   total: number;
   customerName: string;
   phone: string;
@@ -60,7 +63,7 @@ export function buildOrderWhatsAppMessage(
       .join(" / ");
 
     lines.push(
-      `- ${item.name}${variant ? ` (${variant})` : ""} x${item.quantity} — ${formatInr(item.unitPrice * item.quantity)}`
+      `- ${item.name}${variant ? ` (${variant})` : ""} x${item.quantity} carton${item.quantity === 1 ? "" : "s"} — ${formatInr(item.unitPrice * item.quantity)}`
     );
   }
 
@@ -78,9 +81,16 @@ export function buildOrderWhatsAppMessage(
     }
   }
 
+  if (order.tax && order.tax > 0) {
+    lines.push(`GST: ${formatInr(order.tax)}`);
+  }
+
   lines.push(`Total: ${formatInr(order.total)}`);
   lines.push("");
   lines.push(`Name: ${order.customerName}`);
+
+  if (order.businessName) lines.push(`Business: ${order.businessName}`);
+  if (order.gstin) lines.push(`GSTIN: ${order.gstin}`);
   lines.push(`Phone: ${order.phone}`);
   lines.push(
     `Delivery Address: ${order.address}, ${order.city}, ${order.state} - ${order.postalCode}`

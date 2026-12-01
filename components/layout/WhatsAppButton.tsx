@@ -1,12 +1,17 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/social";
 
 export default function WhatsAppButton() {
+  const pathname = usePathname();
   const url = getWhatsAppUrl(
     "Hi! I'd like to know more about your paper cups."
   );
 
-  if (!url) return null;
+  // Customers only — it covers buttons in the admin.
+  if (!url || pathname.startsWith("/admin")) return null;
 
   return (
     <a

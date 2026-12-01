@@ -54,7 +54,7 @@ export default async function LoginPage({
             </p>
 
             <p className="mt-4 text-[13px] leading-6 text-white/85">
-              Sign in to track your orders, revisit your wishlist, and
+              Sign in to track your orders, save delivery details, and
               pick up right where you left off.
             </p>
           </blockquote>

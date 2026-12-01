@@ -227,7 +227,7 @@ export default function SettingsForm({ initialData }: Props) {
 
           <div>
             <label className="mb-2 block text-sm font-medium">
-              Tax / GST (%)
+              GST rate (%) — added at checkout
             </label>
 
             <input
@@ -238,6 +238,72 @@ export default function SettingsForm({ initialData }: Props) {
               onChange={(e) =>
                 updateField("tax_percent", Number(e.target.value))
               }
+              className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-black"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* GST & Invoice */}
+      <section className="rounded-2xl border border-neutral-200 bg-white">
+        <div className="border-b border-neutral-200 p-6">
+          <h2 className="text-xl font-semibold">GST &amp; Invoices</h2>
+          <p className="mt-1 text-sm text-neutral-500">
+            Printed on every tax invoice. Buyers in the same state get CGST + SGST; others get IGST.
+          </p>
+        </div>
+
+        <div className="grid gap-6 p-6 md:grid-cols-2">
+          <div>
+            <label className="mb-2 block text-sm font-medium">
+              Your GSTIN
+            </label>
+
+            <input
+              type="text"
+              maxLength={15}
+              value={form.gstin}
+              onChange={(e) => updateField("gstin", e.target.value.toUpperCase())}
+              className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-black"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium">
+              Factory state
+            </label>
+
+            <input
+              type="text"
+              value={form.store_state}
+              onChange={(e) => updateField("store_state", e.target.value)}
+              className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-black"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium">
+              HSN code for paper cups
+            </label>
+
+            <input
+              type="text"
+              value={form.hsn_code}
+              onChange={(e) => updateField("hsn_code", e.target.value)}
+              className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-black"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium">
+              Low-stock alert (cartons)
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              value={form.low_stock_cartons}
+              onChange={(e) => updateField("low_stock_cartons", Number(e.target.value))}
               className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-black"
             />
           </div>

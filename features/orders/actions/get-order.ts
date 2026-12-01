@@ -43,6 +43,7 @@ export async function getOrder(
         unit_price,
         quantity,
         total_price,
+        cups_per_carton,
         created_at
       )
     `)
@@ -77,6 +78,9 @@ export async function getOrder(
   discount: Number(data.discount) || 0,
 
   shipping_charge: Number(data.shipping_charge) || 0,
+  tax: Number(data.tax) || 0,
+  business_name: data.business_name ?? null,
+  gstin: data.gstin ?? null,
 
   total: Number(data.total) || 0,
 

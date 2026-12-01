@@ -213,7 +213,7 @@ export default function CreateBannerForm() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Summer Collection"
+            placeholder="New tea cup designs"
             className="w-full rounded-xl border px-4 py-3 outline-none"
           />
         </div>
@@ -229,7 +229,7 @@ export default function CreateBannerForm() {
             onChange={(e) =>
               setSubtitle(e.target.value)
             }
-            placeholder="Discover our latest collection"
+            placeholder="150, 200 & 250 ml — bulk orders welcome"
             rows={3}
             className="w-full rounded-xl border px-4 py-3 outline-none"
           />
@@ -422,7 +422,7 @@ export default function CreateBannerForm() {
             onChange={(e) =>
               setButtonText(e.target.value)
             }
-            placeholder="Shop Now"
+            placeholder="Explore designs"
             className="w-full rounded-xl border px-4 py-3 outline-none"
           />
         </div>
@@ -439,7 +439,7 @@ export default function CreateBannerForm() {
             onChange={(e) =>
               setButtonLink(e.target.value)
             }
-            placeholder="/products"
+            placeholder="/shop"
             className="w-full rounded-xl border px-4 py-3 outline-none"
           />
         </div>

@@ -73,6 +73,7 @@ export default function ProductForm({
         ) ?? [],
 
       stock_quantity: initialData?.stock_quantity ?? 0,
+      min_order_cartons: initialData?.min_order_cartons ?? 1,
 
       short_description: initialData?.short_description ?? "",
 
@@ -181,7 +182,7 @@ export default function ProductForm({
 
             <input
               {...register("name")}
-              placeholder="Premium Cotton Shirt"
+              placeholder="Teacafe"
               className="w-full rounded-lg border px-4 py-3"
             />
 
@@ -197,7 +198,7 @@ export default function ProductForm({
 
             <input
               {...register("slug")}
-              placeholder="premium-cotton-shirt"
+              placeholder="teacafe"
               className="w-full rounded-lg border px-4 py-3"
             />
 
@@ -213,7 +214,7 @@ export default function ProductForm({
 
             <input
               {...register("sku")}
-              placeholder="DTS-001"
+              placeholder="SM-TEACAFE"
               className="w-full rounded-lg border px-4 py-3"
             />
 
@@ -270,6 +271,12 @@ export default function ProductForm({
               name="collections"
               render={({ field }) => (
                 <div className="grid grid-cols-2 gap-3 rounded-lg border p-4">
+                  {collections.length === 0 && (
+                    <p className="col-span-2 text-sm text-gray-500">
+                      No collections yet. Create them under Collections in
+                      the sidebar (e.g. Tea Cups, Coffee Cups).
+                    </p>
+                  )}
                   {collections.map((collection) => {
                     const checked = field.value?.includes(collection.id);
 
@@ -311,12 +318,12 @@ export default function ProductForm({
         <h2 className="text-lg font-semibold">Pricing</h2>
 
         <p className="mb-6 text-sm text-gray-500">
-          Configure the selling price of this product.
+          Price per carton. If this product has sizes (set below after saving), each size&apos;s own price is used and this updates automatically.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm font-medium">Price</label>
+            <label className="mb-2 block text-sm font-medium">Price per carton (₹)</label>
 
             <input
               type="number"
@@ -353,13 +360,13 @@ export default function ProductForm({
         <h2 className="text-lg font-semibold">Inventory</h2>
 
         <p className="mb-6 text-sm text-gray-500">
-          Manage inventory and stock levels.
+          Stock is counted in cartons. With sizes, it&apos;s the total of all sizes.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2">
           <div>
             <label className="mb-2 block text-sm font-medium">
-              Stock Quantity
+              Stock (cartons)
             </label>
 
             <input
@@ -373,6 +380,19 @@ export default function ProductForm({
                 {errors.stock_quantity.message}
               </p>
             )}
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium">
+              Minimum order (cartons)
+            </label>
+
+            <input
+              type="number"
+              min={1}
+              {...register("min_order_cartons", { valueAsNumber: true })}
+              className="w-full rounded-lg border px-4 py-3"
+            />
           </div>
         </div>
       </div>
@@ -449,7 +469,7 @@ export default function ProductForm({
 
               <input
                 {...register("fabric")}
-                placeholder="100% Cotton"
+                placeholder="180 GSM food-grade paperboard"
                 className="w-full rounded-lg border px-4 py-3"
               />
             </div>
@@ -461,7 +481,7 @@ export default function ProductForm({
 
               <input
                 {...register("care_instructions")}
-                placeholder="Machine wash cold"
+                placeholder="PE coated, 50 cups per sleeve"
                 className="w-full rounded-lg border px-4 py-3"
               />
             </div>

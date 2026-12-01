@@ -10,6 +10,7 @@ const staticRoutes: MetadataRoute.Sitemap = ([
   { url: "/shop", changeFrequency: "daily", priority: 0.9 },
   { url: "/collections", changeFrequency: "daily", priority: 0.8 },
   { url: "/about", changeFrequency: "monthly", priority: 0.5 },
+  { url: "/quote", changeFrequency: "monthly", priority: 0.7 },
   { url: "/contact", changeFrequency: "monthly", priority: 0.5 },
   { url: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { url: "/terms", changeFrequency: "yearly", priority: 0.2 },

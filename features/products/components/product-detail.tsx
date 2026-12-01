@@ -5,7 +5,6 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Heart,
   Minus,
   Plus,
   Share2,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 
 import { useCart } from "@/features/cart/context/cart-context";
-import { useWishlist } from "@/features/wishlist/context/wishlist-context";
 import { useShippingConfig } from "@/features/settings/hooks/use-shipping-config";
 import SmartImage from "@/components/ui/smart-image";
 
@@ -35,6 +33,7 @@ type ProductDetailProps = {
     is_featured: boolean;
     is_new_arrival?: boolean | null;
     is_best_seller?: boolean | null;
+    min_order_cartons?: number | null;
 
     product_images?: {
       id: string;
@@ -51,6 +50,8 @@ type ProductDetailProps = {
       color?: string | null;
       price: number | string;
       stock_quantity: number;
+      cups_per_carton?: number | null;
+      display_order?: number | null;
       is_active?: boolean | null;
     }[];
   };
@@ -61,10 +62,7 @@ export default function ProductDetail({
 }: ProductDetailProps) {
   const router = useRouter();
   const { addItem } = useCart();
-  const { isInWishlist, toggleItem } = useWishlist();
   const { shippingCharge, freeShippingThreshold } = useShippingConfig();
-
-  const wishlisted = isInWishlist(product.id);
 
   const images = useMemo(() => {
     return [...(product.product_images ?? [])].sort(
@@ -81,9 +79,9 @@ export default function ProductDetail({
   // product itself, since variants don't carry their own MRP.
   const activeVariants = useMemo(
     () =>
-      (product.product_variants ?? []).filter(
-        (variant) => variant.is_active !== false
-      ),
+      (product.product_variants ?? [])
+        .filter((variant) => variant.is_active !== false)
+        .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0)),
     [product.product_variants]
   );
 
@@ -100,7 +98,9 @@ export default function ProductDetail({
       activeVariants[0]?.id ?? null
     );
 
-  const [quantity, setQuantity] = useState(1);
+  // Sold in cartons; never below the product's minimum order.
+  const minOrder = Math.max(1, Number(product.min_order_cartons ?? 1));
+  const [quantity, setQuantity] = useState(minOrder);
   const [added, setAdded] = useState(false);
   const [shared, setShared] = useState(false);
 
@@ -138,11 +138,15 @@ export default function ProductDetail({
   );
 
   const activeSku = selectedVariant?.sku ?? product.sku ?? null;
+  const cupsPerCarton = selectedVariant?.cups_per_carton ?? null;
+  const quoteUrl = `/quote?product=${encodeURIComponent(product.name)}${
+    selectedVariant?.size ? `&size=${encodeURIComponent(selectedVariant.size)}` : ""
+  }`;
 
   function variantLabel(variant: NonNullable<
     typeof selectedVariant
   >) {
-    const parts = [variant.size, variant.color].filter(Boolean);
+    const parts = [variant.size].filter(Boolean);
     return parts.length > 0 ? parts.join(" / ") : variant.sku;
   }
 
@@ -188,16 +192,6 @@ export default function ProductDetail({
     router.push("/checkout");
   }
 
-  function handleWishlist() {
-    toggleItem({
-      id: product.id,
-      slug: product.slug,
-      name: product.name,
-      price,
-      compareAtPrice,
-      image: selectedImage?.image_url ?? null,
-    });
-  }
 
   async function handleShare() {
     const url =
@@ -223,13 +217,13 @@ export default function ProductDetail({
 
   function decreaseQuantity() {
     setQuantity((current) =>
-      Math.max(1, current - 1)
+      Math.max(minOrder, current - 1)
     );
   }
 
   function increaseQuantity() {
     setQuantity((current) =>
-      Math.min(Math.max(1, inventory), current + 1)
+      Math.min(Math.max(minOrder, inventory), current + 1)
     );
   }
 
@@ -355,6 +349,15 @@ export default function ProductDetail({
             {priceOnRequest ? "Price on request" : `₹${price.toLocaleString("en-IN")}`}
           </span>
 
+          {!priceOnRequest && (
+            <span className="text-[13px] text-[#657069]">
+              per carton
+              {cupsPerCarton
+                ? ` · ${cupsPerCarton.toLocaleString("en-IN")} cups (₹${(price / cupsPerCarton).toFixed(2)}/cup)`
+                : ""}
+            </span>
+          )}
+
           {hasDiscount && (
             <>
               <span className="text-[16px] text-neutral-500 line-through">
@@ -372,11 +375,11 @@ export default function ProductDetail({
         </div>
 
         {/* Variant selector */}
-        {hasVariants && activeVariants.length > 1 && (
+        {hasVariants && (
           <div className="mt-8">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#18231e]">
-                Select Option
+                Cup size
               </span>
 
               {activeSku && (
@@ -392,28 +395,28 @@ export default function ProductDetail({
                   variant.id ===
                   selectedVariant?.id;
 
+                // Dim priced sizes that are out of stock, but keep every size
+                // clickable so buyers can still see it and ask for a quote.
                 const unavailable =
+                  Number(variant.price) > 0 &&
                   Number(variant.stock_quantity) <= 0;
 
                 return (
                   <button
                     key={variant.id}
                     type="button"
-                    disabled={unavailable}
                     onClick={() => {
                       setSelectedVariantId(
                         variant.id
                       );
-                      setQuantity(1);
+                      setQuantity(minOrder);
                     }}
                     className={`border px-4 py-3 text-[13px] transition-colors ${
                       selected
                         ? "border-[#18231e] bg-[#18231e] text-white"
                         : "border-[#dfe2d9] bg-white text-[#171717] hover:border-[#18231e]"
                     } ${
-                      unavailable
-                        ? "cursor-not-allowed opacity-40"
-                        : ""
+                      unavailable ? "opacity-50" : ""
                     }`}
                   >
                     {variantLabel(variant)}
@@ -425,14 +428,14 @@ export default function ProductDetail({
         )}
 
         {/* Stock */}
-        <div className="mt-5">
+        <div className={priceOnRequest ? "hidden" : "mt-5"}>
           {isOutOfStock ? (
             <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#b42318]">
               Out of stock
             </p>
           ) : inventory <= 5 ? (
             <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#b9461a]">
-              Only {inventory} left in stock
+              Only {inventory} cartons left
             </p>
           ) : (
             <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#18231e]">
@@ -464,9 +467,25 @@ export default function ProductDetail({
               <Minus size={16} strokeWidth={1.5} />
             </button>
 
-            <span className="min-w-10 text-center text-[13px] font-medium text-[#171717]">
-              {quantity}
-            </span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={minOrder}
+              max={inventory > 0 ? inventory : undefined}
+              value={quantity}
+              aria-label="Number of cartons"
+              disabled={isOutOfStock}
+              onChange={(event) => {
+                const next = Math.floor(Number(event.target.value));
+                if (Number.isFinite(next)) setQuantity(next);
+              }}
+              onBlur={() =>
+                setQuantity((current) =>
+                  Math.min(Math.max(minOrder, current), Math.max(minOrder, inventory))
+                )
+              }
+              className="w-16 border-0 bg-transparent text-center text-[13px] font-medium text-[#171717] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+            />
 
             <button
               type="button"
@@ -495,27 +514,6 @@ export default function ProductDetail({
                 ? "Out of Stock"
                 : "Add to Cart"}
           </button>
-
-          <button
-            type="button"
-            onClick={handleWishlist}
-            aria-label={
-              wishlisted
-                ? "Remove from wishlist"
-                : "Add to wishlist"
-            }
-            className="flex h-[46px] w-[46px] shrink-0 items-center justify-center border border-[#dfe2d9] text-[#18231e] transition-colors hover:bg-[#f6f2e9]"
-          >
-            <Heart
-              size={18}
-              strokeWidth={1.5}
-              className={
-                wishlisted
-                  ? "fill-[#18231e] text-[#18231e]"
-                  : "text-[#18231e]"
-              }
-            />
-          </button>
         </div>
 
         {!isOutOfStock && (
@@ -530,6 +528,18 @@ export default function ProductDetail({
 
           </>
         )}
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#657069]">
+          <span>
+            Minimum order: {minOrder} carton{minOrder === 1 ? "" : "s"}
+          </span>
+          <a
+            href={quoteUrl}
+            className="font-medium text-[#b9461a] underline underline-offset-4"
+          >
+            Need a bulk or custom-print quote?
+          </a>
+        </div>
 
         {/* Shipping note */}
         <div className="mt-5 flex items-center gap-2.5 text-[12px] text-[#657069]">

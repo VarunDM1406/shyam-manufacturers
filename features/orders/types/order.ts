@@ -22,6 +22,7 @@ export interface OrderItem {
   unit_price: number;
   quantity: number;
   total_price: number;
+  cups_per_carton?: number | null;
   created_at: string;
 }
 export interface OrderProfile {
@@ -58,6 +59,12 @@ export interface Order {
   discount: number;
 
   shipping_charge: number;
+
+  tax: number;
+
+  business_name: string | null;
+
+  gstin: string | null;
 
   total: number;
 

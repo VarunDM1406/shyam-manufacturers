@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { calculateShipping } from "@/lib/shipping";
-import { normalizeIndianPhone, validateAddress } from "@/lib/validation";
+import { calculateGst, isValidGstin, normalizeIndianPhone, validateAddress } from "@/lib/validation";
 import { validateCoupon } from "@/features/coupons/actions/validate-coupon";
 import { getSettings } from "@/features/settings/actions/get-settings";
 
@@ -31,6 +31,8 @@ type CreateOrderInput = {
   }[];
 
   payment_method: string;
+  business_name?: string;
+  gstin?: string;
   coupon_code?: string;
   customer_note?: string;
 };
@@ -52,12 +54,14 @@ type CreateOrderResult =
       subtotal: number;
       shippingCharge: number;
       discount: number;
+      tax: number;
       total: number;
       lines: OrderLine[];
     };
 
 const MAX_LINES = 50;
-const MAX_QUANTITY = 20;
+// Cartons per line. Generous for bulk buyers, but stops absurd values.
+const MAX_QUANTITY = 100_000;
 
 function fail(message: string): CreateOrderResult {
   return { success: false, message };
@@ -103,6 +107,13 @@ export async function createOrder(
     return fail(addressError);
   }
 
+  const businessName = input.business_name?.trim().slice(0, 150) || null;
+  const gstin = input.gstin?.trim().toUpperCase() || null;
+
+  if (gstin && !isValidGstin(gstin)) {
+    return fail("That GSTIN doesn't look right. It should be 15 characters, like 03ABCDE1234F1Z5.");
+  }
+
   // 3. Cart shape
   const requested = Array.isArray(input.items) ? input.items : [];
 
@@ -124,7 +135,7 @@ export async function createOrder(
       item.quantity > MAX_QUANTITY
     ) {
       return fail(
-        `Each item must have a quantity between 1 and ${MAX_QUANTITY}.`
+        `Each item must be between 1 and ${MAX_QUANTITY.toLocaleString("en-IN")} cartons.`
       );
     }
   }
@@ -141,7 +152,7 @@ export async function createOrder(
 
   const { data: products, error: productsError } = await supabase
     .from("products")
-    .select("id, name, sku, price, is_active")
+    .select("id, name, sku, price, is_active, min_order_cartons")
     .in("id", productIds);
 
   if (productsError) {
@@ -151,7 +162,7 @@ export async function createOrder(
   const { data: variants, error: variantsError } = variantIds.length
     ? await supabase
         .from("product_variants")
-        .select("id, product_id, sku, price, is_active")
+        .select("id, product_id, sku, size, price, is_active, cups_per_carton")
         .in("id", variantIds)
     : { data: [], error: null };
 
@@ -165,6 +176,7 @@ export async function createOrder(
   const lines: (OrderLine & {
     product_variant_id: string | null;
     sku: string;
+    cups_per_carton: number | null;
   })[] = [];
 
   for (const item of requested) {
@@ -203,11 +215,26 @@ export async function createOrder(
       name: product.name,
       sku: variant?.sku || product.sku || product.id,
       product_variant_id: variant?.id ?? null,
-      size: item.size?.trim().slice(0, 40) || null,
-      color: item.color?.trim().slice(0, 40) || null,
+      size: variant?.size ?? (item.size?.trim().slice(0, 40) || null),
+      color: null,
+      cups_per_carton: variant?.cups_per_carton ?? null,
       quantity: item.quantity,
       unitPrice,
     });
+  }
+
+  // Minimum order is per design, across all its sizes.
+  for (const product of products ?? []) {
+    const minimum = Number(product.min_order_cartons ?? 1);
+    const ordered = requested
+      .filter((item) => item.product_id === product.id)
+      .reduce((sum, item) => sum + item.quantity, 0);
+
+    if (ordered < minimum) {
+      return fail(
+        `${product.name} has a minimum order of ${minimum} cartons. You have ${ordered}.`
+      );
+    }
   }
 
   const subtotal = lines.reduce(
@@ -243,7 +270,7 @@ export async function createOrder(
     settings.shipping_charge,
     settings.free_shipping_above
   );
-  const tax = 0;
+  const tax = calculateGst(subtotal - discount, settings.tax_percent);
 
   const total = subtotal - discount + shipping_charge + tax;
 
@@ -295,6 +322,9 @@ export async function createOrder(
       coupon_id: couponId,
       coupon_code: couponCode,
 
+      business_name: businessName,
+      gstin,
+
       customer_note: input.customer_note?.trim().slice(0, 500) || null,
     })
     .select("id, order_number")
@@ -315,6 +345,7 @@ export async function createOrder(
     unit_price: line.unitPrice,
     quantity: line.quantity,
     total_price: line.unitPrice * line.quantity,
+    cups_per_carton: line.cups_per_carton,
   }));
 
   const { error: itemsError } = await supabase
@@ -340,6 +371,7 @@ export async function createOrder(
     subtotal,
     shippingCharge: shipping_charge,
     discount,
+    tax,
     total,
     lines: lines.map(({ name, size, color, quantity, unitPrice }) => ({
       name,
